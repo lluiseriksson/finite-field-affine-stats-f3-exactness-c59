@@ -56,7 +56,7 @@ def checkBilinearBasin (q : Nat) (uMax vMax ptrLo ptrHi a0 aq : Q) : Bool :=
   let corner (ptr u v : Q) : Bool :=
     let ex := ptr * (-A0 * u - Aq * v + (A0 + qOfNat 2 * Aq) * u * v + qSq aq * qSq v)
       + ((qOne - ptr) / qOfNat (q - 1)) * u + (qOne - ptr) * v
-    qLe ex qZero
+    qLt ex qZero
   qLe qZero a0 && qLe a0 qOne && qLe qZero aq && qLe aq qOne &&
   qLt qZero uMax && qLt uMax qOne && qLt qZero vMax && qLt vMax qOne &&
   qLt qZero ptrLo && qLe ptrLo ptrHi && qLe ptrHi qOne &&

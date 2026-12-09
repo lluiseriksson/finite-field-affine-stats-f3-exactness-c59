@@ -166,7 +166,7 @@ def verify_bilinear_l1_basin(
                 + ((1 - ptr) / Fraction(q - 1)) * u
                 + (1 - ptr) * v
             )
-            assert excess_exact <= excess_cons <= 0, f"{name}: basin corner {(u, v, ptr)} excess={excess_cons}"
+            assert excess_exact <= excess_cons < 0, f"{name}: basin corner {(u, v, ptr)} excess={excess_cons}"
 
 
 def euler_finite_product(q: int, d: int) -> Fraction:
