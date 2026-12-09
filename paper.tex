@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\drop}{\mathrm{drop}}
+\newcommand{\Var}{\mathrm{Var}}
+
+\hypersetup{
+  pdftitle={Complete All-Dimension F3 Subspace-Hitting Exactness, Coupled Line-Partition Duality, and Universal Thresholds 79/(125 q2)},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics}
+}
+
+\title{\textbf{Complete All-Dimension \texorpdfstring{$\mathbb{F}_3$}{F3} Subspace-Hitting Exactness,\\Coupled Line-Partition Duality, and Universal Thresholds \texorpdfstring{$\frac{79}{125 q^2}$}{79/(125 q\textasciicircum 2)}}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science} \quad|\quad Record \texttt{ARR-2026-N0FKTJN582QZF6KP}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime power $q \ge 3$ and affine dimension $d \ge 2$, let
+\[
+  \lambda^*_q(d, 1) := \limsup_{n \to \infty} \max_{A \subseteq \F_q^n} \Prob_{F \in \Aff_d(\F_q^n)}\!\bigl(|F \cap A| = 1\bigr)
+  \quad\text{and}\quad
+  c_q(d, 0) := \prod_{j=1}^{d} (1 - q^{-j}).
+\]
+Prior extremal work~\cite{Eriksson2026a,Eriksson2026b,Eriksson2026c,Eriksson2026d,Eriksson2026e,Eriksson2026f} established exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 5$ and every dimension $d \ge 2$, leaving open $\F_3$ and $\F_4$ (where the strongest known universal normalized drop was $\frac{21}{40 q^2}$).
+In this paper we completely resolve the exact asymptotic subspace-hitting constant over $\F_3$ in every affine dimension:
+\[
+  \lambda^*_3(d, 1) = c_3(d, 0) \qquad \text{for every } d \ge 2.
+\]
+Combined with the $q \ge 5$ resolutions, exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ now holds unconditionally for \emph{every} prime power $q \ge 3$ with $q \neq 4$ and \emph{every} dimension $d \ge 2$, leaving $\F_4$ as the sole remaining open finite field.
+Simultaneously, we substantially sharpen every $\F_4$ regime: $\lambda^*_4(2, 1) \le \frac{1421}{2000}$ ($84.3\%$ gap closure to $\frac{45}{64}$, normalized drop $\frac{79}{125} > \frac{5}{8}$), $\lambda^*_4(3, 1) \le \frac{88}{125}$ ($79.5\%$ closure to $\frac{2835}{4096}$, normalized drop $\frac{92}{125}$), and $\sup_{d \ge 4} \lambda^*_4(d, 1) \le \frac{281}{400}$ (normalized drop $\frac{19}{25} > \frac{3}{4}$).
+As universal corollaries across all prime powers $q \ge 3$, we establish $\lambda^*_q(d, 1) \le \frac{q-1}{q} - \frac{79}{125 q^2}$ for all $d \ge 2$, $\frac{92}{125 q^2}$ for all $d \ge 3$, and $\frac{19}{25 q^2}$ for all $d \ge 4$.
+
+The breakthrough is powered by two new structural mechanisms: (i)~\emph{Coupled $(a, L_{\mathrm{in}}, L_{\mathrm{tr}})$ Line-Partition Duality}, which jointly couples the hyperplane slice partition $a = (a_1 \ge \dots \ge a_q)$ with the decomposition $L_{\mathrm{in}}(\mathbf{u}) + L_{\mathrm{tr}}(\mathbf{u}) = L$ of full $q$-lines into in-slice and transverse lines ($L_{\mathrm{tr}}(\mathbf{u}) \le a_{q-1} a_q$) sharing the exact dimension factor $f(d) = \frac{q^d - 1}{q^{d+1} - 1}$ with ordered pairs, enabling inductive Farkas infeasibility certificates for sharp $L_{\max}^{\mathrm{ind}}(q, k)$ ($638$ certificates) and exact coupled dual bounds ($2{,}033$ certificates) that automatically certify extremal hitting collapse ($p_1(8,8)=p_1(9,12)=0$ in $\F_3$ and $p_1(14,11)=p_1(15,15)=p_1(16,20)=0$ in $\F_4$ for all $d \ge 2$); and (ii)~\emph{Common-$m_2(d)$ Coupled Pure-Cubic Moment Coupling}, which exploits the shared asymptotic factor $m_2(d) = 1 - q^{-(d+1)}$ across $c_2$, collinear triples, and full-line expectations to certify all $8$ regimes ($d = 2, 3, 4, 5, \ge 6$ in $\F_3$; $d = 2, 3, \ge 4$ in $\F_4$) with just $38$ exact cubic Bernstein intervals and $Z$-rescaled Subcase~2b closure. Every theorem, stability branch, Farkas certificate, coupled dual, and cubic Bernstein interval is independently verified by dual AST-audited zero-float stdlib Python suites and a zero-dependency Lean~4.31.0 kernel formalization (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 native\_decide}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Determining the maximum asymptotic density of affine $d$-flats $F \in \Aff_d(\F_q^n)$ meeting a subset $A \subseteq \F_q^n$ in exactly one point sits at the confluence of additive combinatorics, extremal affine incidence geometry, and high-dimensional coding theory~\cite{BrouwerSchrijver1978,EllenbergGijswijt2017,ErdosPurdy1995,Green2005,Jamison1977,Sanders2011}. For nonempty $A \subseteq \F_q^n$, write $\lambda^*_q(n, d, 1, A) := \Prob_{F \in \Aff_d(\F_q^n)}(|F \cap A| = 1)$ for its finite-$n$ $d$-flat $1$-hitting density. Whenever $A = V = x_0 + W$ is an affine subspace of codimension $d$, a uniform $d$-flat $F = y_0 + U$ intersects $V$ in one point precisely when $U \cap W = \{0\}$, giving the exact finite-$n$ subspace benchmark
+\[
+  p_1(n, d) := \prod_{j=0}^{d-1} \frac{q^n - q^{n - d + j}}{q^n - q^j}
+  = \prod_{i=1}^{d} \frac{1 - q^{-i}}{1 - q^{i - 1 - n}} \;\ge\; c_q(d, 0) := \prod_{j=1}^d (1 - q^{-j}),
+\]
+with $\lim_{n \to \infty} p_1(n, d) = c_q(d, 0)$, whereas elementary density counting on parallel $d$-flat pencils yields the trivial ceiling $\lambda^*_q(d, 1) \le \frac{q-1}{q}$.
+
+A sequence of recent developments introducing $\F_q^*$-averaged translation spectral gaps, Quotient-Projection $L^1$ Stability, 2D fiber-profile duality, and Pure-Cubic $\psi_\theta(k)$ Bernstein--Secant envelopes~\cite{Eriksson2026a,Eriksson2026b,Eriksson2026c,Eriksson2026d,Eriksson2026e,Eriksson2026f} resolved exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 7, d \ge 2$ and all dimensions $d \ge 2$ over $\F_5$, while raising the universal normalized drop $q^2(\frac{q-1}{q} - \lambda^*_q(d, 1))$ past $\frac{1}{2}$ to $\frac{21}{40}$. Over $\F_3$, however, previous uncoupled moment methods stalled at $\frac{287}{480} > \frac{16}{27}$ ($92.8\%$ gap closure for $d = 2$) and $\frac{73}{120} > \frac{416}{729}$ ($60.8\%$ closure for $d \ge 3$), because uncoupled line bounds ignore the sharp interplay between the number of full $q$-lines $L$ in a $(d+1)$-flat slice $S = A \cap W$ and its $1$-hitting hyperplane density $p_1(S)$.
+
+By introducing \emph{Coupled $(a, L_{\mathrm{in}}, L_{\mathrm{tr}})$ Line-Partition Duality} and \emph{Common-$m_2(d)$ Moment Coupling}, we completely close $\F_3$ in every dimension $d \ge 2$ and drive every remaining $\F_4$ regime to new records.
+
+\begin{theorem}[Complete All-Dimension $\F_3$ Exactness and Sharpened $\F_4$ Bounds]\label{thm:main}
+Let $d \ge 2$ be an integer.
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \textbf{Complete $\F_3$ Exactness ($\forall d \ge 2$):} Set $\eta_0 = \frac{1079}{5000}$. For any sequence of subsets $A_n \subseteq \F_3^n$ satisfying the non-full-line condition $\mu_{\mathrm{line}}(A_n) < (1 - \eta_0)\alpha_n^2$, we have
+  \begin{align*}
+    \limsup_{n \to \infty} \lambda^*_3(n, 2, 1, A_n) &\le \frac{71}{120} < \frac{16}{27} = c_3(2, 0), \\
+    \limsup_{n \to \infty} \lambda^*_3(n, 3, 1, A_n) &\le \frac{1709}{3000} < \frac{416}{729} = c_3(3, 0), \\
+    \limsup_{n \to \infty} \lambda^*_3(n, 4, 1, A_n) &\le \frac{3379}{6000} < \frac{33280}{59049} = c_3(4, 0), \\
+    \limsup_{n \to \infty} \lambda^*_3(n, 5, 1, A_n) &\le \frac{8413}{15000} < \frac{8053760}{14348907} = c_3(5, 0),
+  \end{align*}
+  and uniformly across every dimension $d \ge 6$,
+  \[
+    \limsup_{n \to \infty} \lambda^*_3(n, d, 1, A_n) \le \frac{33607}{60000} < \frac{56012}{100000} < c_3(\infty, 0) \le c_3(d, 0).
+  \]
+  Combining with Quotient-Projection $L^1$ Stability (Theorem~\ref{thm:stability}, where $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ forces $\lambda^*_3(n, d, 1, A) \le p_1(n, d)$ with zero $3^{-n}$ error), we obtain unconditionally
+  \[
+    \lambda^*_3(d, 1) = c_3(d, 0) = \prod_{j=1}^{d} (1 - 3^{-j}) \qquad \forall\, d \ge 2.
+  \]
+  \item \textbf{Sharpened $\F_4$ Bounds ($\forall d \ge 2$):}
+  \begin{align*}
+    \lambda^*_4(2, 1) &\le \frac{1421}{2000} = \frac{3}{4} - \frac{79}{2000}, &
+    q^2 \cdot \drop &= \frac{79}{125} = 0.632 > \frac{5}{8} \quad (84.3\%\text{ to }c_4(2,0)=\tfrac{45}{64}), \\
+    \lambda^*_4(3, 1) &\le \frac{88}{125} = \frac{3}{4} - \frac{23}{500}, &
+    q^2 \cdot \drop &= \frac{92}{125} = 0.736 \quad (79.5\%\text{ to }c_4(3,0)=\tfrac{2835}{4096}), \\
+    \sup_{d \ge 4} \lambda^*_4(d, 1) &\le \frac{281}{400} = \frac{3}{4} - \frac{19}{400}, &
+    q^2 \cdot \drop &= \frac{19}{25} = 0.760 > \frac{3}{4} \quad (78.4\%\text{ to }c_4(4,0)).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[All-Prime-Power Classification Except $\F_4$ and Universal Normalized Drops]\label{cor:universal}
+For every prime power $q \ge 3$ and every affine dimension $d \ge 2$:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \textbf{Exact classification for all $q \neq 4$:} Combining Theorem~\ref{thm:main}(1) with prior all-dimension resolutions for $q \ge 5$~\cite{Eriksson2026a,Eriksson2026f}, we have $\lambda^*_q(d, 1) = c_q(d, 0)$ unconditionally for every prime power $q \ge 3$ with $q \neq 4$ and every dimension $d \ge 2$.
+  \item \textbf{Universal $d \ge 2$ floor ($\frac{5}{8 q^2}$ surpassed):} $\lambda^*_q(d, 1) \le \dfrac{q-1}{q} - \dfrac{79}{125 q^2}$ for all $q \ge 3, d \ge 2$.
+  \item \textbf{Universal $d \ge 3$ floor:} $\lambda^*_q(d, 1) \le \dfrac{q-1}{q} - \dfrac{92}{125 q^2}$ for all $q \ge 3, d \ge 3$.
+  \item \textbf{Universal $d \ge 4$ floor ($\frac{3}{4 q^2}$ surpassed):} $\lambda^*_q(d, 1) \le \dfrac{q-1}{q} - \dfrac{19}{25 q^2}$ for all $q \ge 3, d \ge 4$.
+\end{enumerate}
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\caption{Resolution of all $\F_3$ dimensions and sharpened $\F_4$ records compared with prior bounds~\cite{Eriksson2026f}.}\label{tab:regimes}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regime & Prior~\cite{Eriksson2026f} & \textbf{Non-line cut} & \textbf{This work $\lambda^*$} & Exact Drop & $q^2 \cdot \mathrm{Drop}$ & Target / Status \\
+\midrule
+$(3, 2)$       & $\frac{287}{480}$ & $\frac{71}{120}$ & $\mathbf{16/27}$ & $\frac{2}{27}$ & $\frac{2}{3} \approx 0.667$ & \textbf{EXACT} ($100\%$) \\
+$(3, 3)$       & $\frac{73}{120}$ & $\frac{1709}{3000}$ & $\mathbf{416/729}$ & $\frac{70}{729}$ & $\frac{70}{81} \approx 0.864$ & \textbf{EXACT} ($100\%$) \\
+$(3, 4)$       & $\frac{73}{120}$ & $\frac{3379}{6000}$ & $\mathbf{33280/59049}$ & $\frac{6086}{59049}$ & $\frac{6086}{6561} \approx 0.928$ & \textbf{EXACT} ($100\%$) \\
+$(3, 5)$       & $\frac{73}{120}$ & $\frac{8413}{15000}$ & $\mathbf{c_3(5,0)}$ & Exact & $0.948$ & \textbf{EXACT} ($100\%$) \\
+$(3, d \ge 6)$ & $\frac{73}{120}$ & $\frac{33607}{60000}$ & $\mathbf{c_3(d,0)}$ & Exact & $\ge 0.955$ & \textbf{EXACT ALL $d \ge 6$} \\
+$(4, 2)$       & $\frac{1831}{2560}$ & $\frac{1421}{2000}$ & $\mathbf{\frac{1421}{2000}}$ & $\frac{79}{2000} = 0.0395$ & $\frac{79}{125} = 0.632$ & $\frac{45}{64}$ ($84.3\%$) \\
+$(4, 3)$       & $\frac{569}{800}$ & $\frac{88}{125}$ & $\mathbf{\frac{88}{125}}$ & $\frac{23}{500} = 0.0460$ & $\frac{92}{125} = 0.736$ & $\frac{2835}{4096}$ ($79.5\%$) \\
+$(4, d \ge 4)$ & $\frac{569}{800}$ & $\frac{281}{400}$ & $\mathbf{\frac{281}{400}}$ & $\frac{19}{400} = 0.0475$ & $\frac{19}{25} = 0.760$ & $c_4(4,0)$ ($78.4\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_c59_frontier.pdf}
+\caption{\textbf{Main Resolution.} (a)~Gap closure across all remaining $\F_3$ and $\F_4$ regimes, reaching $100\%$ unconditional exactness across every dimension $d \ge 2$ in $\F_3$ and $78.4\%$--$84.3\%$ in $\F_4$. (b)~Normalized drops $q^2(\frac{q-1}{q} - \lambda^*_q(d,1))$ across prime powers $q \ge 3$ (starred fields are exact for all $d \ge 2$) alongside our universal floors $\frac{79}{125}$ ($d \ge 2$), $\frac{92}{125}$ ($d \ge 3$), and $\frac{19}{25}$ ($d \ge 4$). (c)~Inductive Farkas line-multiplicity cap $L_{\max}^{\mathrm{ind}}(3, k)$ versus the uncoupled bound $L_{\max}^{\mathrm{ub}}(3, k)$ ($d \ge 6$), highlighting the Farkas-excluded region and exact $p_1(8,8)=p_1(9,12)=0$ collapses.}\label{fig:frontier}
+\end{figure}
+
+\section{Self-Contained Quotient-Projection \texorpdfstring{$L^1$}{L1} Stability on \texorpdfstring{$\mathbb{F}_3^n$}{F3n} and \texorpdfstring{$\mathbb{F}_4^n$}{F4n}}\label{sec:stability}
+
+To make this paper self-contained, we record the full stability mechanism on $\F_3^n$ and $\F_4^n$ with explicit proofs of the 2D spectral constants $\bar{C}_3 = 1$, $\bar{C}_4 = \frac{8}{9}$, the $c = d$ bilinear basin, and both non-transverse flat bounds.
+
+\subsection{Translation Spectral Constants \texorpdfstring{$\bar{C}_3 = 1$}{Cbar3 = 1} and \texorpdfstring{$\bar{C}_4 = \frac{8}{9}$}{Cbar4 = 8/9}, Coset Energy, and 3-Bucket Balance}
+
+For nonempty $A \subseteq \F_q^n$ of density $\alpha := |A|/q^n$, define the full-line density $\mu_{\mathrm{line}}(A) := |\{L \in \Aff_1(\F_q^n) : L \subseteq A\}| / |\Aff_1(\F_q^n)|$ and bad ordered-pair set $B := \{(x, y) \in A^2 : x \ne y,\, L(x, y) \not\subseteq A\}$. Each full line $L \subseteq A$ contains $q(q-1)$ ordered pairs in $A^2 \setminus B$ out of $q^{n-1}(q^n-1)/(q-1)$ affine lines; whenever $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, since $|A| \le q^n$, we have $|A^2 \setminus B| = |A| + \mu_{\mathrm{line}}(A)q^n(q^n-1) \ge \mu_{\mathrm{line}}(A)q^{2n} \ge (1 - \eta_0)|A|^2$, whence $|B| \le \eta_0 |A|^2$.
+
+For $v \in \F_q^n$, define $G(v) := \{x \in A : x + v \in A\}$, $p_{\mathrm{tr}}(v) := |G(v)|/|A|$, and the $\F_q^*$-averaged overlap
+\[
+  \bar{p}_{\mathrm{tr}}(v) := \frac{1}{q-1} \sum_{t \in \F_q^*} p_{\mathrm{tr}}(t v),
+\]
+which satisfies $\bar{p}_{\mathrm{tr}}(\lambda v) = \bar{p}_{\mathrm{tr}}(v)$ identically for all $\lambda \in \F_q^*$. Partitioning $\F_q^n$ into affine lines (columns) $C_{\bar{c}}$ parallel to $\F_q v$ with occupancies $a_{\bar{c}} := |A \cap C_{\bar{c}}| \in \{0, \dots, q\}$ gives $|A|\bar{p}_{\mathrm{tr}}(v) = \sum_{\bar{c}} \bar{g}(a_{\bar{c}})$ and $|A|(1 - \bar{p}_{\mathrm{tr}}(v)) = \sum_{\bar{c}} \bar{h}(a_{\bar{c}})$, where $\bar{g}(a) := \frac{a(a-1)}{q-1}$ and $\bar{h}(a) := \frac{a(q-a)}{q-1}$. Since every unordered pair of distinct columns spans a unique affine $2$-plane $\Pi \parallel \F_q v$, the unordered bad-pair count decomposes identically as
+\[
+  \frac{|B|}{2} = \sum_{\bar{c}} \binom{a_{\bar{c}}}{2}\mathbf{1}_{a_{\bar{c}} < q} + \sum_{\Pi \parallel \F_q v} B_{\mathrm{cross}}(\Pi),
+\]
+where $B_{\mathrm{cross}}(\Pi) := \frac{S_1^2 - S_2}{2} - \binom{q}{2} F(\Pi)$ counts non-vertical unordered bad pairs in $\Pi$ ($S_1 = \sum a_i$, $S_2 = \sum a_i^2$, $F(\Pi)$ non-vertical full lines in $A \cap \Pi$).
+
+\begin{lemma}[Exact 2D Spectral Constants $\bar{C}_3 = 1$ and $\bar{C}_4 = \frac{8}{9}$]\label{lem:cbar}
+For $q = 3$ with $\bar{\alpha}_3 = \frac{1}{2}$ ($\bar{C}_3 := \frac{1}{2\bar{\alpha}_3} = 1$) and $q = 4$ with $\bar{\alpha}_4 = \frac{9}{16}$ ($\bar{C}_4 := \frac{1}{2\bar{\alpha}_4} = \frac{8}{9}$), every column occupancy $a \in \{0, \dots, q\}$ satisfies $\binom{a}{2}\mathbf{1}_{a<q} \ge \bar{\alpha}_q \bar{g}(a)\bar{h}(a)$, and every subset $X \subseteq \F_q^2$ satisfies $B_{\mathrm{cross}}(X) \ge \bar{\alpha}_q \sum_{i \neq j} \bar{g}(a_i)\bar{h}(a_j)$. Consequently, for every $v \in \F_q^n \setminus \{0\}$,
+\[
+  \bar{p}_{\mathrm{tr}}(v)\bigl(1 - \bar{p}_{\mathrm{tr}}(v)\bigr) \le \frac{|B|}{2\bar{\alpha}_q |A|^2} \le \bar{C}_q \eta_0 =: \tilde{\eta}_0.
+\]
+\end{lemma}
+
+\begin{proof}
+For single columns, $\binom{a}{2}\mathbf{1}_{a<q} \ge \bar{\alpha}_q \frac{a^2(a-1)(q-a)}{(q-1)^2}$ holds trivially for $a \in \{0, 1, q\}$ and reduces for $1 < a < q$ to $\frac{(q-1)^2}{2} \ge \bar{\alpha}_q a(q-a)$, which holds with equality at $(q,a)=(3,2)$ ($\bar{\alpha}_3 = \frac{1}{2}$) and $(4,2)$ ($\frac{9}{2} \ge \frac{9}{4}$ for $\bar{\alpha}_4 = \frac{9}{16}$). For cross terms on $2$-planes $\Pi \cong \F_q^2$, exhaustive exact integer verification over all $2^9 = 512$ subsets of $\F_3^2$ (kernel-decided in Lean~4, \texttt{thm\_alpha\_bar\_3\_exact}, tight on $81$ subsets of profile $(2,3,3)$ with $F = 6$) and all $2^{16} = 65{,}536$ subsets of $\F_4^2$ (verified in both zero-float Python suites, tight on $48$ subsets of profile $(2,2,2,4)$ with $F = 4$) establishes $B_{\mathrm{cross}}(X) \ge \bar{\alpha}_q \sum_{i \neq j} \bar{g}(a_i)\bar{h}(a_j)$ universally. Summing over all columns and $2$-planes parallel to $\F_q v$ gives $\frac{|B|}{2} \ge \bar{\alpha}_q \sum_{\bar{c},\bar{c}'} \bar{g}(a_{\bar{c}})\bar{h}(a_{\bar{c}'}) = \bar{\alpha}_q |A|^2 \bar{p}_{\mathrm{tr}}(v)(1 - \bar{p}_{\mathrm{tr}}(v))$.
+\end{proof}
+
+Whenever $\tilde{\eta}_0 < \frac{2}{9}$, set $\Delta := 1 - 4\tilde{\eta}_0 > 0$ and $r_\pm := \frac{1 \pm \sqrt{\Delta}}{2}$. Every $v \in \F_q^n$ obeys $\bar{p}_{\mathrm{tr}}(v) \in [0, r_-] \cup [r_+, 1]$ with $2r_+ - 1 = \sqrt{\Delta} > r_-$. By subadditivity $p_{\mathrm{tr}}(u + w) \ge p_{\mathrm{tr}}(u) + p_{\mathrm{tr}}(w) - 1$ averaged over $\F_q^*$ together with $\F_q^*$-invariance of $\bar{p}_{\mathrm{tr}}$, the set $W := \{v \in \F_q^n : \bar{p}_{\mathrm{tr}}(v) \ge r_+\}$ is an exact $\F_q$-linear subspace of codimension $c := n - \dim(W)$.
+
+Enumerating the nonempty cosets of $W$ in decreasing density order $\rho_1 \ge \rho_2 \ge \dots \ge \rho_m > 0$ ($\rho_i := |A \cap C_i|/|W| \in (0, 1]$, $M := |A|/|W| = \sum_{i=1}^m \rho_i$, dominant coset $V := C_1$, off-coset fraction $s := 1 - \rho_1 / M$), standard Cauchy--Schwarz coset energy and $3$-bucket counting~\cite{Eriksson2026a,Eriksson2026f} yield:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em, itemsep=1pt]
+  \item $\rho_1 \ge r_+$ and $\sum_{i=1}^m \rho_i^2 \ge \sigma M^2$ with $\sigma := \frac{(1 - \eta_0)^2 - r_-}{1 - r_-}$ (hence $M \le 1/\sigma < M_{\max}$);
+  \item for $q = 3$, $\rho_1 \rho_i \le r_- M$ for every $i \ge 2$ (summing $p_{\mathrm{tr}}(x_i - x_1 + w) \le r_-$ over $w \in W$);
+  \item $q_\alpha s^2 - 2s + \eta_0 \ge 0$ with $q_\alpha := \frac{2q}{q - 1} \in \{3, \frac{8}{3}\}$.
+\end{enumerate}
+
+\subsection{Quotient-Projection \texorpdfstring{$L^1$}{L1} Stability Theorem (Zero \texorpdfstring{$q^{-n}$}{q\textasciicircum(-n)} Error)}
+
+\begin{theorem}[Quotient-Projection $L^1$ Stability on $\F_3^n$ and $\F_4^n$]\label{thm:stability}
+Fix $q \in \{3, 4\}$ and integers $n \ge d \ge d_0$ ($d_0 \in \{2, 3\}$). Let $c_{\mathrm{lb}} = c_q(2, 0) \in \{\frac{16}{27}, \frac{45}{64}\}$ if $d_0 = 2$, and $c_{\mathrm{lb}} \in \{\frac{5601}{10000}, \frac{6885}{10000}\}$ if $d_0 = 3$ (note $\frac{5601}{10000} < \frac{56012}{100000} < c_3(\infty, 0)$ and $\frac{6885}{10000} < c_4(\infty, 0)$ via $N = 12$ Euler tails $\prod_{j=13}^\infty(1 - q^{-j}) \ge 1 - \frac{1}{(q-1)q^{12}}$). Suppose $A \subseteq \F_q^n$ is nonempty with $\lambda^*_q(n, d, 1, A) \ge p_1(n, d) > c_{\mathrm{lb}}$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, where:
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item $q = 3$: $\eta_0 = \frac{1079}{5000}$ ($\tilde{\eta}_0 = \eta_0 < \frac{2}{9}$), $(a_0, a_q) = (\frac{21}{40}, \frac{7}{8})$ ($d = 2$) or $(\frac{3}{5}, \frac{7}{8})$ ($d \ge 3$);
+  \item $q = 4$: $\eta_0 = \frac{2499}{10000}$ ($\tilde{\eta}_0 = \frac{8}{9}\eta_0 < \frac{2}{9}$), $(a_0, a_q) = (\frac{2}{5}, \frac{17}{20})$ ($d = 2$ or $d \ge 3$).
+\end{itemize}
+Then $\mathrm{codim}(W) = d$ and $A = V$ (hence $\lambda^*_q(n, d, 1, A) = p_1(n, d)$).
+\end{theorem}
+
+\begin{proof}
+We exclude every codimension $c := n - \dim(W) \neq d$ and force $A = V$ at $c = d$ (all inequalities kernel-checked in Lean~4 \texttt{Stability.lean}):
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{$c = 0$:} $\rho_1 \ge r_+$, so $|F \cap A|$ has mean $\rho_1 q^d \ge r_+ q^{d_0} > 1$ and variance $\le \rho_1(1-\rho_1)q^d \le q^d$; Chebyshev gives $\lambda^*_q(n,d,1,A) \le \frac{q^{d_0}}{(q^{d_0} r_+ - 1)^2} < c_{\mathrm{lb}}$.
+  \item \textbf{$1 \le c < d$:} Let $\pi : \F_q^n \twoheadrightarrow \F_q^c$ be projection modulo $W$. A uniform $d$-flat $F = y_0 + U$ misses $V = x_0 + W$ iff $\pi(x_0) - \pi(y_0) \notin \pi(U)$, which requires $\pi(U) \subseteq H$ for one of the $\frac{q^c - 1}{q - 1}$ linear hyperplanes $H \le \F_q^c$ and $\pi(y_0) \notin \pi(x_0) + H$ ($\frac{q-1}{q}$ fraction). Union-bounding gives $\Prob[F \cap V = \emptyset] \le \frac{q^c - 1}{q^{d+1}} \le m_{c<d}$ ($m_{c<d} = \frac{q-1}{q^3}$ at $d=2$, $\frac{1}{q^2}$ for $d \ge 3$). When $F \cap V \neq \emptyset$, $\dim(U \cap W) \ge d - c \ge 1$, so averaging over a uniform affine line $L \subseteq F \cap V$ (where $|F \cap A| = 1 \implies |L \cap (V \setminus A)| \ge q - 1$) yields $\Prob(|F \cap A| = 1 \mid F \cap V \neq \emptyset) \le \frac{q(1 - \rho_1)}{q - 1} \le \frac{q}{q-1} r_-$. Hence $\lambda^*_q(n,d,1,A) \le m_{c<d} + (1 - m_{c<d})\frac{q}{q-1} r_- < c_{\mathrm{lb}}$.
+  \item \textbf{$c \ge d + 2$:} Markov's inequality gives $\lambda^*_q(n,d,1,A) \le \E[|F \cap A|] = \frac{M}{q^{c-d}} \le \frac{1}{q^2 \sigma} < c_{\mathrm{lb}}$.
+  \item \textbf{$c = d$ (Bilinear Basin and Upper Branch):} Choosing rational brackets $s_{\mathrm{lo}} < s_{\mathrm{hi}}$ inside the negative interval of $q_\alpha s^2 - 2s + \eta_0 < 0$ forces either $s \ge s_{\mathrm{hi}}$ or $s \le s_{\mathrm{lo}}$.
+  On the upper branch $s \ge s_{\mathrm{hi}}$, $M = \frac{\rho_1}{1-s} \in [\frac{r_+}{1-s_{\mathrm{hi}}}, M_{\max}]$; for $q = 3$, adaptive Stepped-SoS dyadic boxes empty $[\frac{r_+}{1-s_{\mathrm{hi}}}, M_{\max}] \times [r_+, 1]$ against $\sum \rho_i^2 \ge \sigma M^2$, while for $q = 4$, $40$ subintervals of Cantelli's transverse bound combined with non-transverse $\min(1, r_- u_B)$ stay strictly below $c_{\mathrm{lb}}$.
+  On the lower branch $s \le s_{\mathrm{lo}}$, set $u := 1 - \rho_1 \le 1 - r_+ =: u_{\max}$, $v := M - \rho_1 \le \frac{s_{\mathrm{lo}}}{1 - s_{\mathrm{lo}}} =: v_{\max}$, and $P_{\mathrm{tr}} := p_1(n, d) \in [c_{\mathrm{lb}}, 1]$. On transverse $d$-flats, $F$ hits $V$ in one uniform point; setting $U := \mathbf{1}_{F \cap V \notin A} \in \{0, 1\}$ ($\E_{\mathrm{trans}}[U] = u$) and $Z := |F \cap (A \setminus V)|$ ($\E_{\mathrm{trans}}[Z] = v$, $\E_{\mathrm{trans}}[Z(Z-1)] \le v^2$), the Lean-verified pointwise inequality $\mathbf{1}_{(U,Z)\in\{(0,0),(1,1)\}} \le (1 - a_0 U - a_q Z)^2 + (2(a_0 + a_q) - (a_0 + a_q)^2) U Z$ (\texttt{basin\_indicator\_quadratic\_ineq\_int}) with $A_0 := 2a_0 - a_0^2$, $A_q := 2a_q - a_q^2$, and $U^2 = U$ expands to
+  \[
+    \Prob_{\mathrm{trans}}(|F \cap A| = 1) - 1 \le -A_0 u - A_q v + (A_0 + A_q) u v + a_q^2 v^2
+    \le -A_0 u - A_q v + (A_0 + 2 A_q) u v + a_q^2 v^2.
+  \]
+  On non-transverse $d$-flats ($\dim(U \cap W) \ge 1$), the coset image $\pi(F)$ has size $\le q^{d-1}$ out of $q^d$ cosets, so $\Prob_{\mathrm{nt}}(F \cap V \neq \emptyset) \le \frac{1}{q}$; conditioned on $F \cap V \neq \emptyset$, averaging over a uniform line $L \subseteq F \cap V$ bounds $\Prob(|F \cap A|=1 \mid F \cap V \neq \emptyset) \le \frac{q u}{q-1}$, giving $\Prob_{\mathrm{nt}}(|F \cap A|=1 \wedge F \cap V \neq \emptyset) \le \frac{1}{q}\cdot\frac{q u}{q-1} = \frac{u}{q-1}$. Meanwhile, on the disjoint event $F \cap V = \emptyset$, Markov's inequality on $A \setminus V$ gives $\Prob_{\mathrm{nt}}(|F \cap A|=1 \wedge F \cap V = \emptyset) \le \E_{\mathrm{nt}}[|F \cap (A \setminus V)|] = \frac{|A \setminus V|}{q^{n-d}} = v$. Thus $\Prob_{\mathrm{nt}}(|F \cap A|=1) \le \frac{u}{q-1} + v$, and combining both regimes gives
+  \[
+    \lambda^*_q(n,d,1,A) - P_{\mathrm{tr}} \le P_{\mathrm{tr}}\bigl(-A_0 u - A_q v + (A_0 + 2A_q)uv + a_q^2 v^2\bigr) + \frac{1 - P_{\mathrm{tr}}}{q-1} u + (1 - P_{\mathrm{tr}}) v.
+  \]
+  Non-positivity at the three nonzero corners $(u_{\max}, 0)$, $(0, v_{\max})$, and $(u_{\max}, v_{\max})$ for $P_{\mathrm{tr}} \in \{c_{\mathrm{lb}}, c_q(d_0, 0), 1\}$ forces $(u, v) = (0, 0)$, so $A = V$.
+  \item \textbf{$c = d + 1$ (Explicit Non-Transverse Bound $\Prob_{\mathrm{nt}} \le \frac{r_- M}{q}$):} On transverse $d$-flats, pairing consecutive ordered cosets via $\mathbf{1}_{X=1} \le X - 2\sum_{r \ge 1} X_{2r-1} X_{2r}$ gives $\Prob_{\mathrm{tr}}(|F \cap A|=1) \le \frac{M}{q} - p_{\mathrm{pair}}(d)(\sigma M^2 - 1)$ with $p_{\mathrm{pair}}(d) := \frac{q^d - 1}{q(q^{d+1}-1)} \in [\frac{q^{d_0}-1}{q(q^{d_0+1}-1)}, \frac{1}{q^2})$.
+  On non-transverse $d$-flats $F = y_0 + U$, we have $\dim(U \cap W) \ge 1$, so fix any nonzero vector $v \in U \cap W \subseteq W \setminus \{0\}$. For every point $x \in A$, the affine line $x + \F_q v$ lies inside $F$ whenever $x \in F$; hence $F \cap A = \{x\}$ forces $x + t v \notin A$ for every $t \in \F_q^*$, which implies $\mathbf{1}_{(x + \F_q^* v) \cap A = \emptyset} \le 1 - \frac{1}{q-1}\sum_{t \in \F_q^*} \mathbf{1}_{x + t v \in A}$. Summing over $x \in A$ yields at most $|A|(1 - \bar{p}_{\mathrm{tr}}(v)) \le |A| r_-$ isolated points along direction $v$, and since each $x$ lies in a fraction $q^d / q^n = 1/(q |W|)$ of $d$-flats with direction $U$, we obtain with zero $q^{-n}$ error
+  \[
+    \Prob_{\mathrm{nt}}\bigl(|F \cap A| = 1 \;\big|\; U\bigr) \le \frac{q^d}{q^n}\cdot |A| r_- = \frac{r_- M}{q}.
+  \]
+  Thus $\lambda^*_q(n,d,1,A) \le \max(\Prob_{\mathrm{tr}}, \frac{r_- M}{q})$. For $q = 3$, adaptive Stepped-SoS boxes eliminate $M \in [\frac{9}{5}, M_{\max}]$, and monotonicity closes $M \le \frac{9}{5}$; for $q = 4$, monotonicity closes all $M \le M_{\max}$ directly below $c_{\mathrm{lb}}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Coupled \texorpdfstring{$(a, L_{\mathrm{in}}, L_{\mathrm{tr}})$}{(a, Lin, Ltr)} Line-Partition Duality and Inductive Farkas Certificates}\label{sec:coupled}
+
+Let $S \subseteq \AG(d+1, q)$ be a $k$-subset containing exactly $L := L_{\mathrm{full}}(S)$ full $q$-point affine lines, with $1$-hit hyperplane probability $p_1(S) := \Prob_{H \in \Aff_d(\AG(d+1,q))}(|H \cap S| = 1)$ and excess drop $\drop(S) := \frac{q-1}{q} - p_1(S)$. Previous partition duals~\cite{Eriksson2026f} bounded $p_1(S)$ solely from the hyperplane slice sizes $a = (a_1 \ge \dots \ge a_q)$ and pair count $q_2(a) = \sum_{i=1}^q a_i(a_i - 1)$, discarding $L$ altogether. Our key conceptual advance is that $q_2$ and the in-slice full-line count $L_{\mathrm{in}}$ share the \emph{exact same} geometric dimension factor across hyperplane directions.
+
+\begin{theorem}[Coupled $(a, L_{\mathrm{in}}, L_{\mathrm{tr}})$ Line-Partition Duality and Inductive Farkas Criterion]\label{thm:coupled}
+Fix a prime power $q \ge 3$, an ambient dimension parameter $d \ge d_0 \ge 2$, and let $f(d) := \frac{q^d - 1}{q^{d+1} - 1} \in [f_{\mathrm{lo}}, f_{\mathrm{hi}}]$ where $f_{\mathrm{lo}} := \frac{q^{d_0}-1}{q^{d_0+1}-1}$ and $f_{\mathrm{hi}} := f_{\mathrm{lo}}$ (if $d = d_0$ is fixed) or $\frac{1}{q}$ (if $d \ge d_0$ varies). Let $m_p(k) := \min(k, q^2)$ if $d = d_0 = 2$ and $m_p(k) := k$ otherwise.
+Suppose by strong induction on $k$ that every $x$-subset $T \subseteq \AG(d+1, q)$ with $0 \le x < k$ satisfies $L_{\mathrm{full}}(T) \le L_{\max}^{\mathrm{ind}}[x]$.
+For any $k$-subset $S \subseteq \AG(d+1, q)$ with $L_{\mathrm{full}}(S) = L \ge 1$ and any hyperplane direction $\mathbf{u} \in \mathbb{P}(\F_q^{d+1})^*$, let $H_1, \dots, H_q$ be the $q$ parallel hyperplanes of pencil $\mathbf{u}$ ordered so $a_1 \ge \dots \ge a_q \ge 0$ ($a_i := |S \cap H_i|$, $a_1 \le m_p(k)$, $\sum a_i = k$), let $c_1(a) := |\{i : a_i = 1\}|$, let $L_{\mathrm{in}}(\mathbf{u})$ count full $q$-lines of $S$ contained inside some $H_i$, and let $L_{\mathrm{tr}}(\mathbf{u}) := L - L_{\mathrm{in}}(\mathbf{u})$ count transverse full $q$-lines. Then:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact shared expectation factor:} Over a uniform hyperplane direction $\mathbf{u}$,
+  \[
+    \E_{\mathbf{u}}\bigl[q_2(a(\mathbf{u}))\bigr] = k(k - 1) f(d)
+    \qquad\text{and}\qquad
+    \E_{\mathbf{u}}\bigl[L_{\mathrm{in}}(\mathbf{u})\bigr] = L f(d).
+  \]
+  \item \textbf{Pointwise coupled feasibility:} Every direction $\mathbf{u}$ satisfies
+  \[
+    \max\bigl(0,\, L - a_{q-1} a_q\bigr) \;\le\; L_{\mathrm{in}}(\mathbf{u}) \;\le\; \min\bigl(L,\, L_{\mathrm{in}}^{\max}(a)\bigr),
+  \]
+  where $L_{\mathrm{in}}^{\max}(a) := L$ if $a_1 = k$ and $L_{\mathrm{in}}^{\max}(a) := \sum_{i=1}^q L_{\max}^{\mathrm{ind}}[a_i]$ if $a_1 < k$.
+  \item \textbf{Inductive Farkas infeasibility:} Let $\mathcal{F}(k, L)$ be the finite set of pairs $(a, L_{\mathrm{in}})$ satisfying (b). If there exist $\mu, \nu \in \mathbb{Q}$ and $R_{\max} \in \mathbb{Q}$ such that $-\mu q_2(a) - \nu L_{\mathrm{in}} \le R_{\max}$ for all $(a, L_{\mathrm{in}}) \in \mathcal{F}(k, L)$ (equivalently, at both endpoints $L_{\mathrm{in}} \in \{\mathrm{lo}(a), \mathrm{hi}(a)\}$ for every non-empty partition $a$) and $R_{\max} + (\mu k(k-1) + \nu L) f < 0$ for both $f \in \{f_{\mathrm{lo}}, f_{\mathrm{hi}}\}$, then no $k$-subset $S \subseteq \AG(d+1, q)$ can have $L_{\mathrm{full}}(S) = L$.
+  \item \textbf{Coupled $1$-hit upper bound:} For any $\mu, \nu \in \mathbb{Q}$, setting $R_{\max} := \max_{(a, L_{\mathrm{in}}) \in \mathcal{F}(k, L)} (c_1(a) - \mu q_2(a) - \nu L_{\mathrm{in}})$ yields unconditionally
+  \[
+    p_1(S) \;\le\; \max\!\left(0,\; \max_{f \in \{f_{\mathrm{lo}}, f_{\mathrm{hi}}\}} \frac{R_{\max} + (\mu k(k-1) + \nu L) f}{q}\right).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), among the $\frac{q^{d+1}-1}{q-1}$ hyperplane directions $\mathbf{u} \in \mathbb{P}(\F_q^{d+1})^*$, any fixed nonzero direction vector $w \in \F_q^{d+1} \setminus \{0\}$ satisfies $\mathbf{u} \cdot w = 0$ for exactly $\frac{q^d - 1}{q - 1}$ directions, a fraction $f(d) = \frac{q^d - 1}{q^{d+1} - 1}$. Applying this to $w = x - y$ for each of the $k(k-1)$ ordered distinct pairs $(x, y) \in S^2$ gives $\E_{\mathbf{u}}[q_2] = k(k-1) f(d)$, while applying it to the direction vector $v_\ell$ of each of the $L$ full $q$-lines $\ell \subseteq S$ gives $\E_{\mathbf{u}}[L_{\mathrm{in}}] = L f(d)$.
+
+For (b), every transverse full $q$-line $\ell \subseteq S$ intersects each parallel hyperplane $H_i$ in a unique point. In particular, the map $\ell \mapsto (\ell \cap H_{q-1}, \ell \cap H_q) \in (S \cap H_{q-1}) \times (S \cap H_q)$ is injective because $H_{q-1} \cap H_q = \emptyset$ and two distinct points determine a unique affine line; therefore $L_{\mathrm{tr}}(\mathbf{u}) \le a_{q-1} a_q$, giving $L_{\mathrm{in}}(\mathbf{u}) = L - L_{\mathrm{tr}}(\mathbf{u}) \ge L - a_{q-1} a_q$ (Lean~4 \texttt{transverse\_lines\_product\_bound\_int}). Note this single formula $a_{q-1} a_q$ unifies all boundary regimes: $0$ when $a_q = 0$, $1$ when $c_1(a) \ge 2$ ($a_{q-1} = a_q = 1$), $a_{q-1}$ when $c_1(a) = 1$, and $a_{q-1} a_q$ otherwise. For the upper bound on $L_{\mathrm{in}}(\mathbf{u})$, if $a_1 = k$ then trivially $L_{\mathrm{in}}(\mathbf{u}) = L$; if $a_1 < k$, then each slice $S \cap H_i$ is a subset of the \emph{same ambient space} $\AG(d+1, q)$ of size $a_i < k$, so the strong induction hypothesis applies to every $S \cap H_i$ with no affine-span restriction (precisely because the degenerate partition $(x, 0, \dots, 0)$ with $L_{\mathrm{in}} = L$ is retained at every step $x \le m_p(x)$), giving $L_{\mathrm{in}}(\mathbf{u}) = \sum_{i=1}^q L_{\mathrm{full}}(S \cap H_i) \le \sum_{i=1}^q L_{\max}^{\mathrm{ind}}[a_i]$.
+
+For (c) and (d), taking expectations of the pointwise linear inequalities over uniform $\mathbf{u}$ (formalized symbolically in Lean~4 as \texttt{coupled\_farkas\_infeasible\_int} and \texttt{coupled\_dual\_expectation\_int}) and using affinity in $f(d) \in [f_{\mathrm{lo}}, f_{\mathrm{hi}}]$ completes the proof.
+\end{proof}
+
+\begin{remark}[Sharp Inductive $L_{\max}^{\mathrm{ind}}$ and Automatic Extremal $p_1 = 0$ Collapse]
+Starting from the elementary combinatorial cap $L_{\mathrm{full}}(S) \le L_{\max}^{\mathrm{ub}}(q, k) := \min(\lfloor \frac{k(k-1)}{q(q-1)} \rfloor, \lfloor \frac{k \lfloor (k-1)/(q-1) \rfloor}{q} \rfloor, L_{\mathrm{seq}}(q, k))$, certifying Farkas infeasibility for every $L \in \{L_{\max}^{\mathrm{ind}}[k] + 1, \dots, L_{\max}^{\mathrm{ub}}(q, k)\}$ ($638$ exact certificates across all $8$ branches, all kernel-verified in Lean~4) yields sharp dimension-free line caps such as
+\[
+  L_{\max}^{\mathrm{ind}}(3, 8..12) = (8, 12, 12, 13, 14) \quad\text{and}\quad L_{\max}^{\mathrm{ind}}(4, 14..20) = (11, 15, 20, 20, 20, 21, 21),
+\]
+strictly beating $L_{\max}^{\mathrm{ub}}(3, 10..12) = (13, 18, 20)$ and $L_{\max}^{\mathrm{ub}}(4, 14..17) = (15, 17, 20, 22)$. Simultaneously, Theorem~\ref{thm:coupled}(d) ($2{,}033$ exact duals in our zero-float Python archive, with all $123$ binding and extremal duals kernel-verified in Lean~4) \emph{automatically} proves extremal hitting collapse across every dimension $d \ge 2$:
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item In $\F_3$: $(k, L) = (8, 8)$ via $(\mu, \nu) = (-\frac{50}{7}, 50)$ and $(k, L) = (9, 12)$ (characterizing $\AG(2,3)$) via $(-\frac{25}{3}, 50)$ both yield $p_1(k, L) = 0$ (hence $\drop(S) = \frac{2}{3}$);
+  \item In $\F_4$: $(k, L) = (14, 11)$ via $(0, 0)$, $(15, 15)$ via $(\frac{25}{7}, -50)$, and $(16, 20)$ (characterizing $\AG(2,4)$) via $(\frac{25}{6}, -50)$ all yield $p_1(k, L) = 0$ (hence $\drop(S) = \frac{3}{4}$).
+\end{itemize}
+\end{remark}
+
+\section{Common-\texorpdfstring{$m_2(d)$}{m2(d)} Pure-Cubic Moment Coupling and \texorpdfstring{$38$}{38}-Piece Bernstein Closure}\label{sec:bernstein}
+
+Fix a regime $(q, d_0, \mathrm{exact}_d, K_0, K_{\mathrm{coupled}}, \eta_0, \lambda_{\min}, t, \mathrm{targ})$ from Table~\ref{tab:certs}, and let $A \subseteq \F_q^n$ satisfy $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$. For a uniform $(d+1)$-flat $W \in \Aff_{d+1}(\F_q^n)$ ($d = d_0$ if $\mathrm{exact}_d$, else $d \ge d_0$), let $S_W := A \cap W$, $K_W := |S_W|$, $\lambda := \E[K_W] = q^{d+1}\alpha$, and $L_W := L_{\mathrm{full}}(S_W)$. Averaging $\drop(S_W)$ over $W$ satisfies $\frac{q-1}{q} - \lambda^*_q(n, d, 1, A) = \E[\drop(S_W)]$.
+
+\subsection{Base Drop Envelopes and Exact Finite-Field Spectra}
+
+For $k \le K_0$, our baseline line-free and has-line drop lower bounds $\drop_{\mathrm{free}}(q, k, d_0)$ and $\drop_{\mathrm{has}}(q, k, d_0)$ combine:
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item Exact exhaustive spectra in $\AG(2,3)$ and $\AG(3,3)$ ($39$ planes, $N_1^{\mathrm{free}}(0..9) = (0, 13, \allowbreak 18, 18, \allowbreak 16, 15, \allowbreak 10, 8, \allowbreak 8, 9)$ with no $10$-cap, and $N_1^{\mathrm{has}}(3..12) = (27, 21, \allowbreak 18, 15, \allowbreak 11, 8, \allowbreak 6, 5, \allowbreak 3, 3)$), $\AG(4..8,3)$ ($k \le 9$, dimension-free for $d \ge 3$), $\AG(3,4)$ ($84$ planes, $N_1^{\mathrm{free}}(4..14) = (44, 44, \allowbreak 48, 38, \allowbreak 35, 29, \allowbreak 25, 21, \allowbreak 18, 16, 15)$, where $N_1^{\mathrm{free}}(6)=48$ is attained by the coplanar complete quadrilateral / dual $4$-arc, and $N_1^{\mathrm{has}}(4..14) = (64, 52, \allowbreak 44, 40, \allowbreak 36, 28, \allowbreak 24, 19, \allowbreak 16, 14, 12)$), and $\AG(4..6,4)$ ($k \le 9$, dimension-free for $d \ge 3$ via Simplex-Vertex and Unique $r$-Star Center cuts~\cite{Eriksson2026f});
+  \item For $k = q$ has-line in $d \ge d_0$, a single full $q$-line has exact drop $-\frac{q-1}{q(q^{d+1}-1)} \ge -\mathrm{exc} := -\frac{q-1}{q(q^{d_0+1}-1)}$;
+  \item All $13$ higher-dimension 2D fiber-profile duals ($4$ in $\F_3$ for $k = 10..13$ and $9$ in $\F_4$ for $k = 8..16$, unrestricted fiber cap $x_{\max} = k$, valid for all $d \ge 3$), all $44$ pure ($\nu = 0$) partition duals ($6$ in $(3, \ge 3)$, $13$ free and $11$ has-line in $(4, 2)$ using the exact-plane integer floor $\lfloor 84 p_1 \rfloor / 84$, and $14$ in $(4, \ge 3)$, all kernel-verified in Lean~4), the second-moment / Cauchy--Schwarz hyperplane bound $p_1^{\mathrm{JBS}}(q, k, d_0)$, and the Cantelli variance tail $\drop_{\mathrm{cant}}(q, k) := \frac{q-1}{q} - \min(\frac{q-1}{q}, \frac{(q-1)k}{(q-1)k + (k-q)^2})$.
+\end{itemize}
+For every has-line pair $(k, L)$ with $q \le k \le K_{\mathrm{coupled}}$ and $1 \le L \le L_{\max}^{\mathrm{ind}}[k]$, Theorem~\ref{thm:coupled}(d) strengthens $\drop_{\mathrm{has}}(k)$ directly to $\drop_{\mathrm{has}}(k, L) := \max(\drop_{\mathrm{has}}(k),\, \frac{q-1}{q} - p_1^{\mathrm{coupled}}(k, L))$.
+
+\subsection{Common-\texorpdfstring{$m_2(d)$}{m2(d)} Coupled Pure-Cubic Bernstein Certificates and Subcase~2b}
+
+Set $m_2(d) := 1 - q^{-(d+1)} \in [m_{2,\mathrm{lo}}, 1]$ ($m_{2,\mathrm{lo}} := 1 - q^{-(d_0+1)}$) and $d_{\mathrm{den}}(d) := 1 - q^{-d} \in [d_{\mathrm{den},\mathrm{lo}}, 1]$ ($d_{\mathrm{den},\mathrm{lo}} := 1 - q^{-d_0}$).
+
+\begin{theorem}[Common-$m_2(d)$ Coupled Pure-Cubic Moment Inequality]\label{thm:cubic}
+Fix an interval $[\lambda_A, \lambda_B] \subseteq [\lambda_{\min}, q + t]$ and rational parameters $(c_0, c_1, c_2, c_{3-}, \gamma, \theta)$ with $c_{3-}, \gamma, \theta \ge 0$ (and $\gamma = 0$ if $\theta = 0$). Write $P(k) := c_0 + c_1 k + c_2 k(k-1) - c_{3-} k(k-1)(k-2)$ and $w(k) := 1 - \theta(k - q)$. Suppose:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=1pt]
+  \item If $\theta > 0$, then $1 - \theta d_{\mathrm{den}}^{\mathrm{cap}} \lambda_B \ge 0$ (where $d_{\mathrm{den}}^{\mathrm{cap}} = d_{\mathrm{den},\mathrm{lo}}$ if $\mathrm{exact}_d$, else $1$), $1 - \theta(K_1 - q) \le 0$ (when not finite-space $K_0 = q^{d_0+1}$), and $C_3 := c_{3-} - \frac{\gamma(1-\eta_0)\theta}{q(q-1)} \ge 0$ (when not $\mathrm{exact}_d$);
+  \item Pointwise domination: $P(k) \le \drop_{\mathrm{free}}(k)$ for $0 \le k \le K_0$ (omitting $k \ge 10$ for $(3,2)$, where no $10$-cap exists in $\AG(3,3)$); $P(k) - \gamma L w(k) \le \drop_{\mathrm{has}}(k, L)$ for all $q \le k \le K_{\mathrm{coupled}}$ and $1 \le L \le L_{\max}^{\mathrm{ind}}[k]$; and $P(k) - \gamma \psi_\theta(q, k) \le \drop_{\mathrm{has}}(k)$ for $K_{\mathrm{coupled}} < k \le K_0$ (where $\psi_\theta(q, k) := w(k)$ if $w(k) \ge 0$ and $L_{\max}^{\mathrm{ub}}(q, k) w(k)$ if $w(k) < 0$);
+  \item Infinite tail ($k \ge K_1 := K_0 + 1$, omitted for $(4, 2)$ where $K_W \le 4^3 = 64 = K_0$ deterministically): $P(k)$ and (when $\theta > 0$) its shifted has-line cubic with $\tilde{c}_2 := c_2 - \frac{\gamma(1 + \theta(q-2))}{q(q-1)}$, $\tilde{c}_{3-} := c_{3-} - \frac{\gamma\theta}{q(q-1)} \ge 0$ satisfy the three exact tail monotonicity conditions of \texttt{cubic\_tail\_monotone\_universal\_int} against $\drop_{\mathrm{cant}}(q, K_1)$.
+\end{enumerate}
+Then for every $A \subseteq \F_q^n$ with $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$ and $\lambda = q^{d+1}\alpha \in [\lambda_A, \lambda_B]$, setting $\mathrm{fac} := \frac{\gamma(1-\eta_0)}{q(q-1)}$ if $\theta > 0$ else $0$,
+\[
+  \E[\drop(S_W)] - \mathrm{targ} \;\ge\; Q\bigl(\lambda;\, m_2(d),\, d_{\mathrm{den}}(d)\bigr) - O_{q, d}(q^{-n}),
+\]
+where
+\[
+  Q(\lambda; m_2, d_{\mathrm{den}}) := (c_0 - \mathrm{targ}) + c_1 \lambda + \bigl(c_2 - c_{3-}(q - 2 - \eta_0) - \mathrm{fac}\bigr) m_2 \lambda^2 + (-c_{3-} + \mathrm{fac}\cdot\theta)\, m_2 d_{\mathrm{den}} \lambda^3.
+\]
+In particular, if $\mathrm{exact}_d$ holds then $Q(\lambda; m_{2,\mathrm{lo}}, d_{\mathrm{den},\mathrm{lo}}) > 0$ certifies the interval; if not $\mathrm{exact}_d$, since $C_3 = c_{3-} - \mathrm{fac}\cdot\theta \ge 0$ and $d_{\mathrm{den}}(d) \le 1$, we have $Q(\lambda; m_2(d), d_{\mathrm{den}}(d)) \ge Q(\lambda; m_2(d), 1)$, which is \emph{affine in $m_2 \in [m_{2,\mathrm{lo}}, 1]$} (\texttt{common\_m2\_affine\_cubic\_lower\_int}), so strict positivity of the degree-$3$ Bernstein coefficients at both endpoints $m_2 \in \{m_{2,\mathrm{lo}}, 1\}$ certifies $\E[\drop(S_W)] > \mathrm{targ}$ uniformly for every $d \ge d_0$ and sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+By (2)--(3) and Theorem~\ref{thm:coupled}(c) (ruling out $L_W > L_{\max}^{\mathrm{ind}}[K_W]$ for $K_W \le K_{\mathrm{coupled}}$), every realization $S_W$ satisfies $\drop(S_W) \ge P(K_W) - \gamma L_W w(K_W)$ (noting for $K_W \ge K_1$ with $\theta > 0$ that $w(K_W) \le 0$ and $L_W \le \frac{K_W(K_W-1)}{q(q-1)}$). Taking expectations:
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item Every ordered pair $(x, y)$ of distinct points in $A$ obeys $\Prob(x, y \in W) = \frac{q^{d+1}(q^{d+1}-1)}{q^n(q^n-1)}$, which equals $m_2(d) q^{2(d+1)-2n}(1 + O(q^{-n}))$, so $\E[K_W(K_W - 1)] = m_2(d)\lambda^2 + O_{q,d}(q^{-n})$ with \emph{exact equality} regardless of the sign of $c_2$.
+  \item Ordered collinear triples in $A$ number at most $(q-2)|A|(|A|-1) - |B| < (q-2-\eta_0)|A|^2 + |A|$ and each lies in $W$ with probability $m_2(d) q^{2(d+1)-2n}(1 + O(q^{-n}))$, while ordered non-collinear triples number at most $|A|^3$ and each lies in $W$ with probability $\frac{q^{d+1}(q^{d+1}-1)(q^{d+1}-q)}{q^n(q^n-1)(q^n-q)} = m_2(d) d_{\mathrm{den}}(d) q^{3(d+1)-3n}(1 + O(q^{-n}))$. Since $c_{3-} \ge 0$, summing both terms yields
+  \[
+    -c_{3-}\E[K_W(K_W-1)(K_W-2)] \ge -c_{3-}(q-2-\eta_0)m_2(d)\lambda^2 - c_{3-} m_2(d) d_{\mathrm{den}}(d)\lambda^3 - O_{q,d}(q^{-n}).
+  \]
+  \item When $\theta > 0$, conditioning each full line $L \subseteq A$ first via $\Prob(z \in W \mid L \subseteq W) = \frac{q^{d+1}-q}{q^n-q} \ge d_{\mathrm{den}}(d) q^{d+1-n}$ yields $1 - \theta\E[K_W - q \mid L \subseteq W] \le 1 - \theta d_{\mathrm{den}}(d)\lambda + O_{q,d}(q^{-n})$. Since $1 - \theta d_{\mathrm{den}}(d)\lambda \ge 1 - \theta d_{\mathrm{den}}^{\mathrm{cap}}\lambda_B \ge 0$ on $[\lambda_A, \lambda_B]$ and $\E[L_W] \le \frac{1-\eta_0}{q(q-1)} m_2(d)\lambda^2 + O_{q,d}(q^{-n})$, multiplying by $-\gamma \le 0$ gives $-\gamma\E[L_W w(K_W)] \ge -\mathrm{fac}\, m_2(d)\lambda^2 + \mathrm{fac}\,\theta m_2(d) d_{\mathrm{den}}(d)\lambda^3 - O_{q,d}(q^{-n})$.
+\end{itemize}
+Collecting coefficients yields $Q(\lambda; m_2(d), d_{\mathrm{den}}(d))$, and the endpoint relaxation for non-$\mathrm{exact}_d$ follows directly from $C_3 \ge 0$, $d_{\mathrm{den}}(d) \le 1$, and affinity in $m_2$.
+\end{proof}
+
+Outside $[\lambda_{\min}, q + t]$, for $\lambda \le \lambda_{\min}$ we have $\lambda/q \le \frac{q-1}{q} - \mathrm{targ}$, while for $\lambda = q + \tau \ge q + t$ (\textbf{$Z$-Rescaled Subcase~2b}), setting
+\begin{align*}
+  a_q &:= \min_{1 \le u \le q} \frac{\min\bigl(\drop_{\mathrm{free}}(q+u),\, \drop_{\mathrm{has}}(q+u)\bigr)}{u}, \\
+  b_{\mathrm{cut}} &:= \min\!\left(\drop_{\mathrm{cant}}(q, K_0+1),\; \min_{2q \le k \le K_0}\min\bigl(\drop_{\mathrm{free}}(k),\, \drop_{\mathrm{has}}(k)\bigr)\right),
+\end{align*}
+$p := \frac{t}{\tau} \in (0, 1]$, and $Z := a_q p (K_W - q)$ yields pointwise $\min(b_{\mathrm{cut}}, a_q \max(0, K_W - q)) \ge Z - \frac{Z^2}{4 b_{\mathrm{cut}}}$ and hence $\E[\drop(S_W)] \ge a_q t - \frac{a_q^2(t^2 + q + t)}{4 b_{\mathrm{cut}}} - \mathrm{exc} > \mathrm{targ}$ across every $\tau \ge t$.
+
+\begin{table}[ht]
+\centering
+\caption{All $8$ Common-$m_2(d)$ Coupled Pure-Cubic Bernstein branches ($38$ pieces, $638$ Farkas, $2{,}033$ coupled duals).}\label{tab:certs}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+Branch & $d_0$ & exact $d$ & $K_0$ & $K_{\mathrm{c}}$ & $\eta_0$ & $\lambda_{\min}$ & $t$ & Farkas & Duals & Pieces & $\mathrm{targ}$ / Bound $\lambda^*$ \\
+\midrule
+$(3, 2)$       & 2 & true  & 60  & 18 & $\frac{1079}{5000}$ & $\frac{7}{4}$   & $\frac{5}{2}$ & 83  & 175 & 3 & $\frac{3}{40} \Rightarrow \frac{71}{120} < \frac{16}{27}$ \\
+$(3, 3)$       & 3 & true  & 80  & 18 & $\frac{1079}{5000}$ & $\frac{17}{10}$ & $\frac{5}{2}$ & 80  & 204 & 4 & $\frac{97}{1000} \Rightarrow \frac{1709}{3000} < \frac{416}{729}$ \\
+$(3, 4)$       & 4 & true  & 80  & 20 & $\frac{1079}{5000}$ & $\frac{42}{25}$ & $\frac{5}{2}$ & 106 & 275 & 5 & $\frac{207}{2000} \Rightarrow \frac{3379}{6000} < \frac{33280}{59049}$ \\
+$(3, 5)$       & 5 & true  & 80  & 20 & $\frac{1079}{5000}$ & $\frac{42}{25}$ & $\frac{5}{2}$ & 106 & 266 & 5 & $\frac{529}{5000} \Rightarrow \frac{8413}{15000} < c_3(5,0)$ \\
+$(3, d \ge 6)$ & 6 & false & 80  & 27 & $\frac{1079}{5000}$ & $\frac{42}{25}$ & $\frac{5}{2}$ & 158 & 812 & 5 & $\frac{2131}{20000} \Rightarrow \frac{33607}{60000} < \frac{56012}{100000}$ \\
+$(4, 2)$       & 2 & true  & 64  & 20 & $\frac{2499}{10000}$ & $\frac{283}{100}$ & $2$ & 35  & 85  & 5 & $\frac{79}{2000} \Rightarrow \frac{1421}{2000}$ ($84.3\%$) \\
+$(4, 3)$       & 3 & true  & 120 & 20 & $\frac{2499}{10000}$ & $\frac{281}{100}$ & $2$ & 35  & 124 & 5 & $\frac{23}{500} \Rightarrow \frac{88}{125}$ ($79.5\%$) \\
+$(4, d \ge 4)$ & 4 & false & 120 & 20 & $\frac{2499}{10000}$ & $\frac{14}{5}$   & $2$ & 35  & 92  & 6 & $\frac{19}{400} \Rightarrow \frac{281}{400}$ ($78.4\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Corollaries and Dual Machine Verification}\label{sec:verify}
+
+Theorem~\ref{thm:main} combined with $q \ge 5$ exactness~\cite{Eriksson2026a,Eriksson2026f} immediately proves Corollary~\ref{cor:universal}: for $d \ge 2$, the normalized drops are $\frac{2}{3}$ ($q=3$), $\frac{79}{125}$ ($q=4$), $\frac{4}{5}$ ($q=5$), and $\ge \frac{q-1}{q} \ge \frac{6}{7}$ ($q \ge 7$), whose minimum is $\frac{79}{125} > \frac{5}{8}$; for $d \ge 3$, the minimum of $\{\frac{70}{81}, \frac{92}{125}, \frac{596}{625}, \frac{6}{7}\}$ is $\frac{92}{125}$; and for $d \ge 4$, the minimum of $\{\frac{6086}{6561}, \frac{19}{25}, \frac{596}{625}, \frac{6}{7}\}$ is $\frac{19}{25} > \frac{3}{4}$.
+
+Every theorem, rational certificate, and algebraic identity is verified by two completely independent, zero-import verification stacks:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Dual Standalone Zero-Float Stdlib Python Suites (\texttt{verify\_\-zero\_\-float.py} and \texttt{verify\_\-independent.py}):} Both scripts enforce strict AST rejection of all float literals and \texttt{float()} calls at startup, lock the SHA-256 digest of \texttt{c59\_\-certs.json} (\texttt{5ca94dc7bde6bb8f...}), and independently verify $\bar{C}_3 = 1$ (all $512$ subsets of $\F_3^2$), $\bar{C}_4 = \frac{8}{9}$ (all $65{,}536$ subsets of $\F_4^2$), Euler $N=12$ tails ($\frac{56012}{100000} < c_3(\infty, 0)$), all $4$ stability branches, exact $\AG(2..8,3)$ and $\AG(2..6,4)$ spectra, all $13$ higher-dimension 2D fiber duals (plus falsification control), all $44$ $\nu = 0$ partition duals, all $638$ Farkas certificates, all $2{,}033$ coupled duals, and all $38$ Common-$m_2(d)$ cubic Bernsteins (evaluated independently by Horner shift and blossoming/polar form) plus Subcase~2b.
+  \item \textbf{Zero-Dependency Lean~4.31.0 Kernel Formalization (\texttt{Lean4/}):} Eleven Init-only modules (\texttt{Basic}, \texttt{Stability}, \texttt{Spectra}, \texttt{Coupled\-Duality\-Core}, \texttt{Coupled\-Duality\-F3}, \texttt{Coupled\-Duality\-F4}, \texttt{Partition\-And\-Bernstein}, \texttt{Bernstein\-F3\-Lo}, \texttt{Bernstein\-F3\-Hi}, \texttt{Bernstein\-F4}, \texttt{Main\-Theorems}) plus \texttt{Audit\-Axioms.lean} kernel-decide all $4$ stability branches, exhaustive $\bar{\alpha}_3 = \frac{1}{2}$, Euler tails, all $44$ $\nu = 0$ partition duals, all $638$ inductive Farkas certificates, all $123$ binding and extremal coupled duals required by the $38$ Common-$m_2(d)$ cubic Bernsteins (while both zero-float Python suites verify the complete $2{,}033$-dual archive), Subcase~2b, $\F_3$ all-$d$ exactness, and the universal corollaries. They also prove symbolically the core integer ring and expectation lemmas (coupled duality, Farkas infeasibility, common-$m_2$ affine cubic reduction, transverse line product bound, Bernstein basis identity, cubic tail monotonicity, bilinear basin indicator, JBS $t$-cut and Cauchy--Schwarz identities, $\psi_\theta$ pointwise bound, and simplex-vertex hit bound). Top-level \texttt{theorem\_\-3\_\-f3\_\-all\_\-d\_\-exactness\_\-and\_\-universal} takes the explicit documentation record \texttt{Certified\-Spectra\-And\-2D\-Fiber\-Tables} summarizing the external exhaustive $\AG(3..6,q)$, 2D B\&B, and $65{,}536$-subset $\bar{\alpha}_4$ tables verified by both Python suites. Axiom auditing confirms \texttt{0 sorry}, \texttt{0 Classical.choice}, and \texttt{0 Lean.ofReduceBool} (at most \texttt{[propext, Quot.sound]}).
+\end{enumerate}
+
+The full MIT-licensed codebase and exact certificate archive are released at \url{https://github.com/lluiseriksson/finite-field-affine-stats-f3-exactness-c59} (\texttt{v1.0.0}).
+
+\appendix
+\section{Self-Contained Certificate Data (38 Common-\texorpdfstring{$m_2(d)$}{m2(d)} Bernsteins, Inductive \texorpdfstring{$L_{\max}^{\mathrm{ind}}$}{Lmax-ind}, Representative Farkas/Coupled Duals, and Base Spectra)}\label{app:certs}
+
+Table~\ref{tab:app_bern} lists all $38$ exact rational Common-$m_2(d)$ Coupled Pure-Cubic Bernstein certificates across all $8$ branches, Table~\ref{tab:app_lmax} lists the inductive line-multiplicity caps $L_{\max}^{\mathrm{ind}}(q, k)$ and highlighted Farkas/coupled dual witnesses, and Tables~\ref{tab:app_2d}--\ref{tab:app_part} list all $13$ higher-dimension 2D fiber duals and $44$ $\nu = 0$ partition duals (matching \texttt{c59\_certs.json}, both Python suites, and \texttt{Lean4/} byte-for-byte).
+
+\begin{table}[ht]
+\centering
+\caption{All $38$ exact rational Common-$m_2(d)$ Coupled Pure-Cubic Bernstein certificates across all $8$ regimes.}\label{tab:app_bern}
+\vspace{2pt}\tiny\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Branch & $[\lambda_A, \lambda_B]$ & $c_0$ & $c_1$ & $c_2$ & $c_{3-}$ & $\gamma$ & $\theta$ \\
+\midrule
+$(3,2)$ & $[7/4,29/8]$ & $33333/50000$ & $-37/104$ & $1/10$ & $2/197$ & $20/121$ & $13/50$ \\
+$(3,2)$ & $[29/8,73/16]$ & $33333/50000$ & $-62/179$ & $2/21$ & $1/107$ & $23/136$ & $123/500$ \\
+$(3,2)$ & $[73/16,11/2]$ & $-24359/50000$ & $20/117$ & $-1/117$ & $0$ & $0$ & $0$ \\
+$(3,3)$ & $[17/10,18/5]$ & $33333/50000$ & $-24/71$ & $16/173$ & $1/111$ & $17/105$ & $49/200$ \\
+$(3,3)$ & $[18/5,163/40]$ & $64223/100000$ & $-617/1885$ & $72/785$ & $12/1313$ & $223/1359$ & $249/1000$ \\
+$(3,3)$ & $[163/40,91/20]$ & $62083/100000$ & $-48/151$ & $8/97$ & $1/140$ & $19/149$ & $57/250$ \\
+$(3,3)$ & $[91/20,11/2]$ & $-38077/100000$ & $55/408$ & $-1/388$ & $47/106200$ & $5/354$ & $47/250$ \\
+$(3,4)$ & $[42/25,359/100]$ & $16561/25000$ & $-26/79$ & $18/199$ & $1/112$ & $33/197$ & $49/200$ \\
+$(3,4)$ & $[359/100,1627/400]$ & $31903/50000$ & $-157/493$ & $29/330$ & $3/350$ & $5/31$ & $243/1000$ \\
+$(3,4)$ & $[1627/400,689/160]$ & $48123/100000$ & $-1/4$ & $11/157$ & $1/158$ & $22/189$ & $47/200$ \\
+$(3,4)$ & $[689/160,909/200]$ & $3529/50000$ & $-86/1319$ & $59/1758$ & $2/641$ & $98/1623$ & $111/500$ \\
+$(3,4)$ & $[909/200,11/2]$ & $-54/125$ & $7/44$ & $-1/143$ & $23/146250$ & $1/195$ & $23/125$ \\
+$(3,5)$ & $[42/25,359/100]$ & $33039/50000$ & $-56/171$ & $17/189$ & $1/113$ & $33/199$ & $49/200$ \\
+$(3,5)$ & $[359/100,1627/400]$ & $16423/25000$ & $-101/310$ & $12/139$ & $2/251$ & $25/166$ & $47/200$ \\
+$(3,5)$ & $[1627/400,689/160]$ & $5269/10000$ & $-7/26$ & $5/68$ & $1/152$ & $24/197$ & $233/1000$ \\
+$(3,5)$ & $[689/160,909/200]$ & $10529/100000$ & $-391/4924$ & $324/8993$ & $12/3635$ & $616/9573$ & $11/50$ \\
+$(3,5)$ & $[909/200,11/2]$ & $-45081/100000$ & $67/399$ & $-2/233$ & $91/1500000$ & $1/500$ & $91/500$ \\
+$(3,{\ge}6)$ & $[42/25,359/100]$ & $32103/50000$ & $-107/343$ & $5/59$ & $4/491$ & $74/437$ & $47/200$ \\
+$(3,{\ge}6)$ & $[359/100,1627/400]$ & $4033/6250$ & $-394/1263$ & $115/1372$ & $9/1142$ & $316/1911$ & $231/1000$ \\
+$(3,{\ge}6)$ & $[1627/400,689/160]$ & $52277/100000$ & $-7/27$ & $4/55$ & $1/147$ & $10/71$ & $29/125$ \\
+$(3,{\ge}6)$ & $[689/160,909/200]$ & $-77/20000$ & $-9/335$ & $13/488$ & $1/372$ & $14/235$ & $11/50$ \\
+$(3,{\ge}6)$ & $[909/200,11/2]$ & $-11567/25000$ & $14/81$ & $-1/106$ & $0$ & $0$ & $33/200$ \\
+$(4,2)$ & $[283/100,883/200]$ & $7383/10000$ & $-100/359$ & $17/372$ & $1/443$ & $61/430$ & $23/200$ \\
+$(4,2)$ & $[883/200,7381/1600]$ & $3/4$ & $-389/1344$ & $52/1065$ & $2/801$ & $41/315$ & $1/8$ \\
+$(4,2)$ & $[7381/1600,3849/800]$ & $117/320$ & $-1425/8729$ & $195/5777$ & $26/14169$ & $2253/26335$ & $27/200$ \\
+$(4,2)$ & $[3849/800,2083/400]$ & $-393/1250$ & $47/666$ & $8/1863$ & $1/2000$ & $37/1915$ & $51/250$ \\
+$(4,2)$ & $[2083/400,6]$ & $-23961/50000$ & $4901/37443$ & $-185/43611$ & $1/44610$ & $193/40093$ & $177/1000$ \\
+$(4,3)$ & $[281/100,881/200]$ & $36893/50000$ & $-59/214$ & $14/303$ & $1/405$ & $69/475$ & $13/100$ \\
+$(4,3)$ & $[881/200,7367/1600]$ & $3/4$ & $-23/83$ & $2/43$ & $1/403$ & $57/398$ & $13/100$ \\
+$(4,3)$ & $[7367/1600,3843/800]$ & $15999/50000$ & $-51/379$ & $43/1471$ & $2/1175$ & $7/74$ & $7/50$ \\
+$(4,3)$ & $[3843/800,2081/400]$ & $-7227/50000$ & $8/449$ & $7/622$ & $1/1046$ & $78/1867$ & $39/200$ \\
+$(4,3)$ & $[2081/400,6]$ & $-35207/100000$ & $15/157$ & $0$ & $169/486000$ & $2/81$ & $169/1000$ \\
+$(4,{\ge}4)$ & $[14/5,22/5]$ & $74543/100000$ & $-97/352$ & $22/477$ & $1/407$ & $1/7$ & $13/100$ \\
+$(4,{\ge}4)$ & $[22/5,23/5]$ & $3/4$ & $-469/1697$ & $37/799$ & $4/1623$ & $96/677$ & $13/100$ \\
+$(4,{\ge}4)$ & $[23/5,47/10]$ & $8049/25000$ & $-41/305$ & $57/1960$ & $3/1777$ & $177/1894$ & $7/50$ \\
+$(4,{\ge}4)$ & $[47/10,24/5]$ & $-2441/50000$ & $-85/6606$ & $67/4590$ & $10/9479$ & $491/9763$ & $17/100$ \\
+$(4,{\ge}4)$ & $[24/5,26/5]$ & $-1281/10000$ & $11/833$ & $6/515$ & $1/1040$ & $17/403$ & $24/125$ \\
+$(4,{\ge}4)$ & $[26/5,6]$ & $-17263/50000$ & $13/138$ & $0$ & $83/247500$ & $4/165$ & $83/500$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Inductive Farkas line-multiplicity caps $L_{\max}^{\mathrm{ind}}(q, k)$ and highlighted exact certificates ($638$ Farkas and $2{,}033$ coupled duals in full archive \texttt{c59\_certs.json} and \texttt{Lean4/}).}\label{tab:app_lmax}
+\vspace{2pt}\scriptsize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{12.6cm}@{}}
+\toprule
+Quantity & Exact Certified Values / Highlighted Witnesses \\
+\midrule
+$L_{\max}^{\mathrm{ind}}(3, 3..18)$ ($d=2$) & $1, 1, 2, 3, 5, 8, 12, 12, 13, 14, 16, 19, 23, 26, 31, 36$ \\
+$L_{\max}^{\mathrm{ind}}(3, 3..27)$ ($d \ge 6$) & $1, 1, 2, 3, 5, 8, 12, 12, 13, 14, 16, 19, 23, 27, 32, 37, 42, 49, 57, 62, 71, 81, 92, 104, 117$ \\
+$L_{\max}^{\mathrm{ind}}(4, 4..20)$ ($d \ge 2$) & $1, 1, 1, 2, 2, 3, 5, 5, 6, 8, 11, 15, 20, 20, 20, 21, 21$ \\
+Farkas highlights & $(3,\ge 6)$: $(10,13)\!\to\!(100,100)$, $(11,14)\!\to\!(\frac{497}{20},-100)$, $(11,15)\!\to\!(\frac{597}{20},-100)$; $(4,\ge 4)$: $(14,12),(14,13),(17,21)\!\to\!(100,100)$ \\
+Dual highlights & $(3,\ge 6)$: $(8,8)\!\to\!(-\frac{50}{7},50,0)$, $(9,12)\!\to\!(-\frac{25}{3},50,0)$, $(10,12)\!\to\!(-\frac{1}{18},\frac{11}{27},\frac{27}{1093})$; $(4,\ge 4)$: $(14,11)\!\to\!(0,0,0)$, $(15,15)\!\to\!(\frac{25}{7},-50,0)$, $(16,20)\!\to\!(\frac{25}{6},-50,0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{All $13$ higher-dimension 2D fiber-profile duals ($c_1(x) m_d - f_2(x) m_n \le M_c$; $x_{\max} = K$, valid for all $d \ge 3$).}\label{tab:app_2d}
+\vspace{2pt}\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}ccccc||ccccc@{}}
+\toprule
+$q$ & $K$ & $x_{\max}$ & $(m_n,m_d,M_c)$ & $p_1^{\mathrm{ub}}$ & $q$ & $K$ & $x_{\max}$ & $(m_n,m_d,M_c)$ & $p_1^{\mathrm{ub}}$ \\
+\midrule
+$3$ & 10 & 10 & $(1,3,-1)$ & $1/4$ & $4$ & 11 & 11 & $(8,24,104)$ & $53/160$ \\
+$3$ & 11 & 11 & $(1,4,-2)$ & $23/108$ & $4$ & 12 & 12 & $(8,24,72)$ & $23/80$ \\
+$3$ & 12 & 12 & $(1,4,-6)$ & $13/72$ & $4$ & 13 & 13 & $(5,24,80)$ & $103/384$ \\
+$3$ & 13 & 13 & $(1,6,-6)$ & $17/108$ & $4$ & 14 & 14 & $(4,24,72)$ & $47/192$ \\
+$4$ & 8 & 8 & $(12,24,192)$ & $39/80$ & $4$ & 15 & 15 & $(4,24,56)$ & $217/960$ \\
+$4$ & 9 & 9 & $(6,24,180)$ & $69/160$ & $4$ & 16 & 16 & $(3,24,60)$ & $7/32$ \\
+$4$ & 10 & 10 & $(6,24,144)$ & $237/640$ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{All $44$ pure ($\nu=0$) partition duals ($c_1(a) - \mu \sum a_i(a_i-1) \le R$; $(4,2)_{\mathrm{f}}$ uses $m_p=12$ and exact $84$-plane flooring; $(4,2)_{\mathrm{h}}$ uses $m_p=16$; $d \ge 3$ uses $m_p=k$).}\label{tab:app_part}
+\vspace{2pt}\scriptsize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ccccc||ccccc||ccccc@{}}
+\toprule
+Reg. & $k$ & $\mu$ & $R$ & $p_1^{\mathrm{ub}}$ & Reg. & $k$ & $\mu$ & $R$ & $p_1^{\mathrm{ub}}$ & Reg. & $k$ & $\mu$ & $R$ & $p_1^{\mathrm{ub}}$ \\
+\midrule
+$(3,\ge 3)$ & 10 & $1/8$ & $-3$ & $1/4$ & $(4,2)_{\mathrm{f}}$ & 19 & $1/18$ & $-4$ & $11/84$ & $(4,\ge 3)$ & 9 & $1/4$ & $-5/2$ & $1/2$ \\
+$(3,\ge 3)$ & 11 & $1/10$ & $-3$ & $2/9$ & $(4,2)_{\mathrm{f}}$ & 20 & $1/22$ & $-40/11$ & $5/42$ & $(4,\ge 3)$ & 10 & $1/6$ & $-2$ & $7/16$ \\
+$(3,\ge 3)$ & 12 & $1/14$ & $-18/7$ & $4/21$ & $(4,2)_{\mathrm{f}}$ & 21 & $1/24$ & $-15/4$ & $2/21$ & $(4,\ge 3)$ & 11 & $1/8$ & $-2$ & $23/64$ \\
+$(3,\ge 3)$ & 13 & $1/16$ & $-11/4$ & $1/6$ & $(4,2)_{\mathrm{f}}$ & 22 & $1/26$ & $-50/13$ & $2/21$ & $(4,\ge 3)$ & 12 & $1/10$ & $-2$ & $13/40$ \\
+$(3,\ge 3)$ & 14 & $1/20$ & $-13/5$ & $13/90$ & $(4,2)_{\mathrm{h}}$ & 10 & $1/6$ & $-2$ & $11/28$ & $(4,\ge 3)$ & 13 & $1/14$ & $-11/7$ & $17/56$ \\
+$(3,\ge 3)$ & 15 & $1/24$ & $-5/2$ & $5/36$ & $(4,2)_{\mathrm{h}}$ & 11 & $1/8$ & $-2$ & $13/42$ & $(4,\ge 3)$ & 14 & $1/16$ & $-7/4$ & $35/128$ \\
+$(4,2)_{\mathrm{f}}$ & 10 & $1/6$ & $-2$ & $11/28$ & $(4,2)_{\mathrm{h}}$ & 12 & $1/10$ & $-2$ & $2/7$ & $(4,\ge 3)$ & 15 & $1/20$ & $-8/5$ & $41/160$ \\
+$(4,2)_{\mathrm{f}}$ & 11 & $1/8$ & $-2$ & $13/42$ & $(4,2)_{\mathrm{h}}$ & 13 & $1/14$ & $-11/7$ & $11/42$ & $(4,\ge 3)$ & 16 & $1/24$ & $-3/2$ & $1/4$ \\
+$(4,2)_{\mathrm{f}}$ & 12 & $1/10$ & $-2$ & $2/7$ & $(4,2)_{\mathrm{h}}$ & 14 & $1/8$ & $-9/2$ & $19/84$ & $(4,\ge 3)$ & 17 & $1/14$ & $-4$ & $3/14$ \\
+$(4,2)_{\mathrm{f}}$ & 13 & $1/14$ & $-11/7$ & $11/42$ & $(4,2)_{\mathrm{h}}$ & 15 & $1/10$ & $-21/5$ & $4/21$ & $(4,\ge 3)$ & 18 & $1/16$ & $-4$ & $25/128$ \\
+$(4,2)_{\mathrm{f}}$ & 14 & $1/8$ & $-9/2$ & $19/84$ & $(4,2)_{\mathrm{h}}$ & 16 & $1/12$ & $-4$ & $4/21$ & $(4,\ge 3)$ & 19 & $1/18$ & $-4$ & $3/16$ \\
+$(4,2)_{\mathrm{f}}$ & 15 & $1/10$ & $-21/5$ & $4/21$ & $(4,2)_{\mathrm{h}}$ & 17 & $1/14$ & $-4$ & $13/84$ & $(4,\ge 3)$ & 20 & $1/22$ & $-40/11$ & $15/88$ \\
+$(4,2)_{\mathrm{f}}$ & 16 & $1/12$ & $-4$ & $4/21$ & $(4,2)_{\mathrm{h}}$ & 18 & $1/16$ & $-4$ & $11/84$ & $(4,\ge 3)$ & 21 & $1/24$ & $-15/4$ & $5/32$ \\
+$(4,2)_{\mathrm{f}}$ & 17 & $1/14$ & $-4$ & $13/84$ & $(4,2)_{\mathrm{h}}$ & 19 & $1/18$ & $-4$ & $11/84$ & $(4,\ge 3)$ & 22 & $1/26$ & $-50/13$ & $31/208$ \\
+$(4,2)_{\mathrm{f}}$ & 18 & $1/16$ & $-4$ & $11/84$ & $(4,2)_{\mathrm{h}}$ & 20 & $1/22$ & $-40/11$ & $5/42$ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Exact Low-Weight Base Drop Tables:}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]\footnotesize\raggedright
+  \item $(3, 2)$: $\drop_{\mathrm{free}}(0..9) = \frac{2}{3} - N_1^{\mathrm{free}}/39$ with $N_1^{\mathrm{free}} = (0,13,18,18,16,15,10,8,8,9)$; $\drop_{\mathrm{has}}(3..12) = \frac{2}{3} - N_1^{\mathrm{has}}/39$ with $N_1^{\mathrm{has}} = (27,21,18,15,11,8,6,5,3,3)$.
+  \item $(3, d \ge 3)$: $\drop_{\mathrm{free}}(0..9) = (\frac{2}{3},\frac{1}{3},\frac{13}{60},\frac{13}{60},\frac{4}{15},\frac{7}{24},\frac{3}{8},\frac{17}{40},\frac{7}{15},\frac{53}{120})$; $\drop_{\mathrm{has}}(4..9) = (\frac{17}{120},\frac{13}{60},\frac{7}{24},\frac{47}{120},\frac{53}{120},\frac{1}{2})$, and $\drop_{\mathrm{has}}(3) = -\frac{2}{3(3^{d_0+1}-1)}$.
+  \item $(4, 2)$: $\drop_{\mathrm{free}}(0..14) = \frac{3}{4} - N_1^{\mathrm{free}}/84$ with $N_1^{\mathrm{free}} = (0,21,32,48,44,44,48,38,35,29,25,21,18,16,15)$; $\drop_{\mathrm{has}}(4..14) = \frac{3}{4} - N_1^{\mathrm{has}}/84$ with $N_1^{\mathrm{has}} = (64,52,44,40,36,28,24,19,16,14,12)$.
+  \item $(4, d \ge 3)$: $\drop_{\mathrm{free}}(0..9) = (\frac{3}{4},\frac{1}{2},\frac{127}{340},\frac{63}{340},\frac{79}{340},\frac{79}{340},\frac{63}{340},\frac{103}{340},\frac{115}{340},\frac{139}{340})$; $\drop_{\mathrm{has}}(5..9) = (\frac{47}{340},\frac{79}{340},\frac{95}{340},\frac{111}{340},\frac{143}{340})$, and $\drop_{\mathrm{has}}(4) = -\frac{3}{4(4^{d_0+1}-1)}$.
+\end{itemize}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BrouwerSchrijver1978}
+A.~E.~Brouwer and A.~Schrijver,
+\newblock The blocking number of an affine space,
+\newblock \emph{J.~Combin. Theory Ser.~A} \textbf{24} (1978), 251--253.
+
+\bibitem{EllenbergGijswijt2017}
+J.~S.~Ellenberg and D.~Gijswijt,
+\newblock On large subsets of $\F_q^n$ with no three-term arithmetic progression,
+\newblock \emph{Ann. of Math.} \textbf{185} (2017), 339--343.
+
+\bibitem{ErdosPurdy1995}
+P.~Erd\H{o}s and G.~Purdy,
+\newblock Some extremal problems in combinatorial geometry,
+\newblock \emph{Handbook of Combinatorics}, Vol.~1, Elsevier, 1995, pp.~809--874.
+
+\bibitem{Eriksson2026a}
+L.~Eriksson,
+\newblock Sub-unit translation spectral gaps via 2D column-profile Cauchy--Schwarz, additive-energy and 3-bucket coset stability beyond $1/4$, exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 7$, and universal $1/(9 q^2)$ breaking,
+\newblock AIRR Science Preprint Series \texttt{ARR-2026-15RDBS4NMR8XE9M1}, 2026.
+
+\bibitem{Eriksson2026b}
+L.~Eriksson,
+\newblock First sub-unit translation spectral constant on a non-prime field ($\bar{C}_4 = 8/9$ on $\F_4^n$), zero-exception $\bar{C}_5 = 5/8$, 1-line matching pair-hit stability to $\eta_0 = 249/1000$ and $330/1000$, and universal $7/(40 q^2)$ bounds,
+\newblock AIRR Science Preprint Series \texttt{ARR-2026-5WVW1BC9AM9QRTZS}, 2026.
+
+\bibitem{Eriksson2026c}
+L.~Eriksson,
+\newblock Exact determination of $\lambda^*_5(2, 1) = 96/125$ and universal cubic factorial-moment Bernstein--Secant bounds,
+\newblock AIRR Science Preprint Series \texttt{ARR-2026-3B4WPVV1XE93A81S} and \texttt{ARR-2026-0G0VDWMF4H96S9G5}, 2026.
+
+\bibitem{Eriksson2026d}
+L.~Eriksson,
+\newblock Quotient-projection local $L^1$ stability in $\F_q^n$, projected JBS cliffs, exact $\AG(d+1, 3)$ spectra for $k = 6, 7$, and universal $13/(48 q^2)$ bounds,
+\newblock AIRR Science Preprint Series \texttt{ARR-2026-1J5K8WQYFH8B49BC}, 2026.
+
+\bibitem{Eriksson2026e}
+L.~Eriksson,
+\newblock Two-dimensional fiber-profile duality and universal subspace-hitting thresholds beyond $11/(36 q^2)$,
+\newblock AIRR Science Preprint Series \texttt{ARR-2026-7DT0J5K0FF983VF5}, 2026.
+
+\bibitem{Eriksson2026f}
+L.~Eriksson,
+\newblock All-dimension $\F_5$ subspace-hitting exactness, pure-cubic $\psi_\theta(k)$ stability, and universal thresholds $\frac{21}{40 q^2}$,
+\newblock AIRR Science Preprint Series \texttt{ARR-2026-205YJZQ4C29RNABR}, 2026.
+
+\bibitem{Green2005}
+B.~Green,
+\newblock A Szemer\'edi-type regularity lemma in abelian groups, with applications,
+\newblock \emph{Geom. Funct. Anal.} \textbf{15} (2005), 340--376.
+
+\bibitem{Jamison1977}
+R.~E.~Jamison,
+\newblock Covering finite fields with cosets of subspaces,
+\newblock \emph{J.~Combin. Theory Ser.~A} \textbf{22} (1977), 253--266.
+
+\bibitem{Sanders2011}
+T.~Sanders,
+\newblock On Roth's theorem on progressions,
+\newblock \emph{Ann. of Math.} \textbf{174} (2011), 619--636.
+\end{thebibliography}
+
+\end{document}
