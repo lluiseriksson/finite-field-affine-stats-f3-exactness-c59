@@ -1,7 +1,7 @@
 # Complete All-Dimension $\mathbb{F}_3$ Subspace-Hitting Exactness, Coupled Line-Partition Duality, and Universal Thresholds $\frac{79}{125 q^2}$
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
-**AIRR.SCIENCE Record:** [`ARR-2026-N0FKTJN582QZF6KP`](https://airr.science/papers/ARR-2026-N0FKTJN582QZF6KP/)  
+**AIRR.SCIENCE Record:** [`ARR-2026-3G7M4DQ97C9BEBGR`](https://airr.science/papers/ARR-2026-3G7M4DQ97C9BEBGR/)  
 **License:** Code & Lean 4 formalization under **MIT**; manuscript (`paper.tex` / `paper.pdf`) under **CC-BY-4.0**.
 
 ---
